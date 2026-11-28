@@ -1,0 +1,268 @@
+<svg viewBox="0 0 1600 1000" width="1600" height="1000" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="MG Kubernetes Platform 02 architecture">
+<title>MG Kubernetes Platform 02 — AWS and CI/CD architecture</title>
+<style>
+    .t{fill:#eef2fb;font-weight:700}
+  .s{fill:#9fb0cf;font-weight:500}
+  .flow{stroke-dasharray:10 8;animation:dash 1.5s linear infinite}
+  .flow.slow{animation-duration:3s}
+  @keyframes dash{to{stroke-dashoffset:-36}}
+  .pulse{animation:pulse 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
+  .glow{animation:glow 3s ease-in-out infinite}
+  @keyframes glow{0%,100%{stroke-opacity:.55}50%{stroke-opacity:1}}
+  .spin{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bob{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+</style>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0b1530"/><stop offset="1" stop-color="#120f2a"/>
+  </linearGradient>
+  <linearGradient id="icoS3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#e8590c"/></linearGradient>
+  <linearGradient id="icoIAM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd43b"/><stop offset="1" stop-color="#e0a800"/></linearGradient>
+  <linearGradient id="icoECR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa94d"/><stop offset="1" stop-color="#f76707"/></linearGradient>
+  <linearGradient id="icoGray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe6f2"/><stop offset="1" stop-color="#8d9ab3"/></linearGradient>
+  <linearGradient id="icoK8s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9775fa"/><stop offset="1" stop-color="#6741d9"/></linearGradient>
+  <linearGradient id="icoGrn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#51cf66"/><stop offset="1" stop-color="#2b8a3e"/></linearGradient>
+  <linearGradient id="icoBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#1c7ed6"/></linearGradient>
+  <linearGradient id="icoRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8787"/><stop offset="1" stop-color="#e03131"/></linearGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+
+<rect width="1600" height="1000" fill="url(#bg)"/>
+
+<!-- ============ HEADER ============ -->
+<text x="40" y="52" class="t" font-size="32">MG Kubernetes Platform 02 · AWS &amp; CI/CD</text>
+<g font-size="15" class="s">
+  <line x1="880" y1="28" x2="914" y2="28" stroke="#51cf66" stroke-width="3"/><text x="922" y="33">Active · deployed</text>
+  <line x1="1080" y1="28" x2="1114" y2="28" stroke="#dfe6f2" stroke-width="3"/><text x="1122" y="33">Configured in repo</text>
+  <line x1="1290" y1="28" x2="1324" y2="28" stroke="#ffa94d" stroke-width="3" stroke-dasharray="7 5"/><text x="1332" y="33">Defined — not deployed</text>
+</g>
+
+<!-- ============ CI/CD ROW ============ -->
+<text x="40" y="105" fill="#7d8db0" font-size="14" font-weight="700" letter-spacing="2">CI/CD</text>
+<g stroke="#9fb0cf" stroke-width="2" fill="none">
+  <path id="p1" d="M210 125 H 405" class="flow"/>
+  <path id="p2" d="M535 125 H 705" class="flow"/>
+  <path id="p3" d="M835 125 H 1005" class="flow"/>
+</g>
+<g fill="#ffd43b">
+  <circle r="5"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+  <circle r="5"><animateMotion dur="1.5s" begin="0.5s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+  <circle r="5"><animateMotion dur="1.5s" begin="1s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+</g>
+
+<!-- Developer -->
+<g class="bob">
+  <rect x="138" y="93" width="64" height="64" rx="14" fill="url(#icoGray)"/>
+  <rect x="152" y="108" width="36" height="24" rx="3" fill="none" stroke="#1b2540" stroke-width="3.5"/>
+  <rect x="147" y="136" width="46" height="5" rx="2" fill="#1b2540"/>
+</g>
+<text x="170" y="185" text-anchor="middle" class="t" font-size="19">Developer</text>
+<text x="170" y="207" text-anchor="middle" class="s" font-size="15">git push</text>
+
+<!-- GitHub Repo -->
+<rect x="438" y="93" width="64" height="64" rx="14" fill="url(#icoGray)"/>
+<g stroke="#1b2540" stroke-width="4" fill="none" stroke-linecap="round">
+  <circle cx="458" cy="111" r="5"/><circle cx="458" cy="141" r="5"/><circle cx="483" cy="118" r="5"/>
+  <path d="M458 116 V136 M483 123 C483 133 466 130 461 137"/>
+</g>
+<text x="470" y="185" text-anchor="middle" class="t" font-size="19">GitHub Repository</text>
+<text x="470" y="207" text-anchor="middle" class="s" font-size="15">Terraform · app · K8s manifests</text>
+
+<!-- GitHub Actions -->
+<rect x="738" y="93" width="64" height="64" rx="14" fill="url(#icoGray)"/>
+<circle cx="770" cy="125" r="19" fill="none" stroke="#1b2540" stroke-width="4"/>
+<path d="M764 114 L779 125 L764 136 Z" fill="#1b2540"/>
+<text x="770" y="185" text-anchor="middle" class="t" font-size="19">GitHub Actions</text>
+<text x="770" y="207" text-anchor="middle" class="s" font-size="15">init → validate → plan → apply</text>
+<text x="770" y="227" text-anchor="middle" class="s" font-size="15">test → docker build → push</text>
+
+<!-- AWS Auth -->
+<rect x="1038" y="93" width="64" height="64" rx="14" fill="url(#icoGray)"/>
+<circle cx="1059" cy="125" r="11" fill="none" stroke="#1b2540" stroke-width="5"/>
+<path d="M1070 125 H1090 M1083 125 V134 M1090 125 V132" stroke="#1b2540" stroke-width="5" stroke-linecap="round"/>
+<text x="1070" y="185" text-anchor="middle" class="t" font-size="19">AWS Authentication</text>
+<circle cx="992" cy="202" r="5" fill="#51cf66" class="pulse"/>
+<text x="1002" y="207" fill="#51cf66" font-size="15" font-weight="700">IAM Access Keys · Active</text>
+
+<!-- Approval gate -->
+<rect x="1250" y="75" width="310" height="135" rx="14" fill="#0f1d14" stroke="#51cf66" stroke-width="2" class="glow"/>
+<text x="1405" y="110" text-anchor="middle" fill="#8ce99a" font-size="20" font-weight="800">Approval Gate</text>
+<text x="1405" y="137" text-anchor="middle" fill="#51cf66" font-size="16" font-weight="700">project-1 environment · Active</text>
+<text x="1405" y="162" text-anchor="middle" class="s" font-size="14">required reviewer before apply</text>
+<text x="1405" y="186" text-anchor="middle" class="s" font-size="14">run #9 · apply 27s · Success ✓</text>
+
+
+<!-- ============ AWS CLOUD ============ -->
+<rect x="30" y="262" width="1540" height="190" rx="18" fill="#0d1630" fill-opacity=".6" stroke="#51cf66" stroke-opacity=".5" stroke-width="2"/>
+<rect x="55" y="250" width="250" height="26" rx="6" fill="#0b1530"/>
+<text x="68" y="269" class="t" font-size="16" letter-spacing="1">AWS CLOUD · us-east-1</text>
+
+<!-- Terraform -> AWS APIs -->
+<path id="pTf" d="M1070 232 V 262" stroke="#51cf66" stroke-width="2.5" fill="none" class="flow"/>
+<rect x="925" y="246" width="290" height="32" rx="16" fill="#0b1530" stroke="#51cf66" stroke-width="2"/>
+<text x="1070" y="268" text-anchor="middle" fill="#8ce99a" font-size="15" font-weight="700">terraform apply · docker push</text>
+<circle r="5" fill="#8ce99a"><animateMotion dur="1.5s" repeatCount="indefinite" path="M1070 232 V 262"/></circle>
+
+<!-- S3 -->
+<g>
+  <rect x="60" y="298" width="470" height="130" rx="14" fill="#1a1a2a" stroke="#ff922b" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="80" y="318" width="54" height="54" rx="12" fill="url(#icoS3)"/>
+  <path d="M95 333 H119 L115 360 H99 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="107" cy="333" rx="12" ry="4" fill="none" stroke="#fff" stroke-width="3"/>
+  <text x="150" y="338" class="t" font-size="21">Amazon S3</text>
+  <text x="150" y="362" class="s" font-size="15">Terraform remote state</text>
+  <text x="80" y="398" fill="#c5d0e6" font-size="13.5" font-family="DejaVu Sans Mono,monospace">mg-k8s-platform-02-terraform-state-2026</text>
+  <text x="80" y="418" class="s" font-size="13.5">SSE-S3 · versioning · native lock (use_lockfile)</text>
+  <circle cx="505" cy="322" r="6" fill="#51cf66" class="pulse"/>
+</g>
+
+<!-- IAM -->
+<g>
+  <rect x="565" y="298" width="470" height="130" rx="14" fill="#1d1c20" stroke="#fcc419" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="585" y="318" width="54" height="54" rx="12" fill="url(#icoIAM)"/>
+  <path d="M612 328 L630 335 V347 C630 357 622 363 612 366 C602 363 594 357 594 347 V335 Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="612" cy="345" r="4" fill="#fff"/>
+  <text x="655" y="338" class="t" font-size="21">AWS IAM</text>
+  <text x="655" y="362" class="s" font-size="15">CI user · access keys in GitHub Secrets</text>
+  <text x="585" y="398" class="s" font-size="13.5">Least-privilege workflow: contents: read</text>
+  <text x="585" y="418" class="s" font-size="13.5">OIDC role: planned next step</text>
+  <circle cx="1010" cy="322" r="6" fill="#51cf66" class="pulse"/>
+</g>
+
+<!-- ECR -->
+<g>
+  <rect x="1070" y="298" width="470" height="130" rx="14" fill="#1d1a1f" stroke="#ff922b" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="1090" y="318" width="54" height="54" rx="12" fill="url(#icoECR)"/>
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+    <path d="M1117 328 L1134 337 V355 L1117 364 L1100 355 V337 Z"/><path d="M1100 337 L1117 346 L1134 337 M1117 346 V364"/>
+  </g>
+  <text x="1160" y="338" class="t" font-size="21">Amazon ECR</text>
+  <text x="1160" y="362" class="s" font-size="15">2 repositories · created by Terraform</text>
+  <text x="1090" y="398" fill="#c5d0e6" font-size="13.5" font-family="DejaVu Sans Mono,monospace">mg-k8s-platform-02-frontend · -api</text>
+  <text x="1090" y="418" class="s" font-size="13.5">immutable tags · scan on push · AES256</text>
+  <circle cx="1515" cy="322" r="6" fill="#51cf66" class="pulse"/>
+</g>
+
+
+<!-- ============ KUBERNETES CLUSTER ============ -->
+<rect x="30" y="478" width="1540" height="505" rx="18" fill="#140f2e" fill-opacity=".55" stroke="#ffa94d" stroke-width="2" stroke-dasharray="9 7"/>
+<rect x="55" y="466" width="470" height="26" rx="6" fill="#0b1530"/>
+<text x="68" y="485" class="t" font-size="16" letter-spacing="1">KUBERNETES (kubeadm) · namespace mg-platform</text>
+<rect x="1290" y="494" width="262" height="28" rx="14" fill="#2b1d0e" stroke="#ffa94d" stroke-dasharray="5 4"/>
+<text x="1421" y="513" text-anchor="middle" fill="#ffc078" font-size="14" font-weight="700">Defined in repo — not deployed</text>
+
+<!-- image pull ECR -> pods -->
+<path id="pPull" d="M1305 428 V 458 H 600 V 548" stroke="#ffa94d" stroke-width="2" fill="none" stroke-dasharray="7 6" class="flow slow"/>
+<path d="M985 458 V 548" stroke="#ffa94d" stroke-width="2" fill="none" stroke-dasharray="7 6" class="flow slow"/>
+<circle r="4.5" fill="#ffa94d"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#pPull"/></animateMotion></circle>
+<rect x="745" y="445" width="120" height="26" rx="13" fill="#0b1530" stroke="#ffa94d" stroke-width="1.5"/>
+<text x="805" y="463" text-anchor="middle" fill="#ffc078" font-size="13.5" font-weight="700">image pull</text>
+
+<!-- Browser -->
+<g class="bob">
+  <rect x="62" y="560" width="58" height="58" rx="29" fill="url(#icoBlue)"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="91" cy="589" r="17"/><ellipse cx="91" cy="589" rx="7" ry="17"/><path d="M74 589 H108"/></g>
+</g>
+<text x="91" y="640" text-anchor="middle" class="t" font-size="15">Browser</text>
+
+<!-- request flow path -->
+<path id="pReq" d="M120 589 H 175 M 345 589 H 400 M 790 589 H 830" stroke="#b197fc" stroke-width="2.5" fill="none" class="flow"/>
+<path id="pReqA" d="M120 589 H 175" fill="none"/>
+<path id="pReqB" d="M345 589 H 400" fill="none"/>
+<path id="pReqC" d="M790 589 H 830" fill="none"/>
+<path id="pReqD" d="M1180 589 H 1220" stroke="#b197fc" stroke-width="2.5" fill="none" class="flow"/>
+<g fill="#e5dbff">
+  <circle r="5"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#pReqA"/></animateMotion></circle>
+  <circle r="5"><animateMotion dur="1.5s" begin=".4s" repeatCount="indefinite"><mpath href="#pReqB"/></animateMotion></circle>
+  <circle r="5"><animateMotion dur="1.5s" begin=".8s" repeatCount="indefinite"><mpath href="#pReqC"/></animateMotion></circle>
+  <circle r="5"><animateMotion dur="1.5s" begin="1.2s" repeatCount="indefinite"><mpath href="#pReqD"/></animateMotion></circle>
+</g>
+
+<!-- Ingress -->
+<rect x="175" y="540" width="170" height="100" rx="14" fill="#221a45" stroke="#9775fa" stroke-width="2"/>
+<text x="260" y="575" text-anchor="middle" class="t" font-size="18">Ingress</text>
+<text x="260" y="598" text-anchor="middle" class="s" font-size="14">nginx class</text>
+<text x="260" y="620" text-anchor="middle" class="s" font-size="12.5">mg-platform.example.com</text>
+
+<!-- Frontend -->
+<rect x="400" y="540" width="390" height="250" rx="16" fill="#16244a" stroke="#4dabf7" stroke-width="2"/>
+<rect x="420" y="558" width="44" height="44" rx="10" fill="url(#icoBlue)"/>
+<text x="442" y="587" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">FE</text>
+<text x="478" y="575" class="t" font-size="19">Frontend</text>
+<text x="478" y="597" class="s" font-size="14">React 18 + Vite · Nginx :8080</text>
+<text x="420" y="630" class="s" font-size="13.5">Service :80 · NodePort 30080</text>
+<g>
+  <g class="spin"><path d="M505 655 L533 671 V703 L505 719 L477 703 V671 Z" fill="#0c3b4a" stroke="#22b8cf" stroke-width="2.5"/></g>
+  <text x="505" y="742" text-anchor="middle" fill="#99e9f2" font-size="14" font-weight="700">pod</text>
+  <g class="spin"><path d="M685 655 L713 671 V703 L685 719 L657 703 V671 Z" fill="#0c3b4a" stroke="#22b8cf" stroke-width="2.5"/></g>
+  <text x="685" y="742" text-anchor="middle" fill="#99e9f2" font-size="14" font-weight="700">pod</text>
+  <text x="595" y="692" text-anchor="middle" class="s" font-size="14">replicas: 2</text>
+  <text x="595" y="772" text-anchor="middle" class="s" font-size="12.5">/api, /health → backend</text>
+</g>
+
+<!-- Backend -->
+<rect x="830" y="540" width="350" height="250" rx="16" fill="#16244a" stroke="#4dabf7" stroke-width="2"/>
+<rect x="850" y="558" width="44" height="44" rx="10" fill="url(#icoGrn)"/>
+<text x="872" y="587" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">API</text>
+<text x="908" y="575" class="t" font-size="19">Backend API</text>
+<text x="908" y="597" class="s" font-size="14">Node.js 20 · Express :8080</text>
+<text x="850" y="630" class="s" font-size="13.5">/health · /health/db · /api/records</text>
+<g class="spin"><path d="M915 655 L943 671 V703 L915 719 L887 703 V671 Z" fill="#0c3b4a" stroke="#22b8cf" stroke-width="2.5"/></g>
+<text x="915" y="742" text-anchor="middle" fill="#99e9f2" font-size="14" font-weight="700">pod</text>
+<g class="spin"><path d="M1095 655 L1123 671 V703 L1095 719 L1067 703 V671 Z" fill="#0c3b4a" stroke="#22b8cf" stroke-width="2.5"/></g>
+<text x="1095" y="742" text-anchor="middle" fill="#99e9f2" font-size="14" font-weight="700">pod</text>
+<text x="1005" y="692" text-anchor="middle" class="s" font-size="14">HPA 2–5</text>
+<text x="1005" y="772" text-anchor="middle" class="s" font-size="12.5">liveness + readiness probes</text>
+
+<!-- MySQL -->
+<rect x="1220" y="540" width="320" height="250" rx="16" fill="#16244a" stroke="#4dabf7" stroke-width="2"/>
+<rect x="1240" y="558" width="44" height="44" rx="10" fill="url(#icoBlue)"/>
+<g fill="none" stroke="#fff" stroke-width="2.5"><ellipse cx="1262" cy="569" rx="12" ry="4.5"/><path d="M1250 569 V591 C1250 597 1274 597 1274 591 V569 M1250 580 C1250 586 1274 586 1274 580"/></g>
+<text x="1298" y="575" class="t" font-size="19">MySQL 8.4.3</text>
+<text x="1298" y="597" class="s" font-size="14">ClusterIP :3306 · 1 replica</text>
+<g class="spin"><path d="M1380 645 L1408 661 V693 L1380 709 L1352 693 V661 Z" fill="#0c3b4a" stroke="#22b8cf" stroke-width="2.5"/></g>
+<text x="1380" y="732" text-anchor="middle" fill="#99e9f2" font-size="14" font-weight="700">pod</text>
+<rect x="1250" y="745" width="260" height="32" rx="8" fill="#0b1530" stroke="#748ffc" stroke-width="1.5"/>
+<text x="1380" y="766" text-anchor="middle" fill="#bac8ff" font-size="13.5" font-weight="700">PVC mysql-data 5Gi · hostPath PV</text>
+
+<!-- Bottom row -->
+<g>
+  <rect x="62" y="820" width="350" height="140" rx="14" fill="#1b1638" stroke="#9775fa" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="82" y="840" width="44" height="44" rx="10" fill="url(#icoK8s)"/>
+  <path d="M104 848 L118 856 V870 L104 878 L90 870 V856 Z" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <text x="140" y="858" class="t" font-size="17">Config &amp; Secrets</text>
+  <text x="140" y="880" class="s" font-size="13.5">ConfigMap mg-platform-config</text>
+  <text x="82" y="912" class="s" font-size="13.5">Secret mg-platform-db (DB passwords)</text>
+  <text x="82" y="936" class="s" font-size="13.5">DB_HOST · DB_PORT · BACKEND_URL</text>
+</g>
+<g>
+  <rect x="440" y="820" width="350" height="140" rx="14" fill="#1b1638" stroke="#9775fa" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="460" y="840" width="44" height="44" rx="10" fill="url(#icoK8s)"/>
+  <path d="M470 870 L482 858 L490 866 L497 852" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="518" y="858" class="t" font-size="17">HorizontalPodAutoscaler</text>
+  <text x="518" y="880" class="s" font-size="13.5">backend · min 2 · max 5</text>
+  <text x="460" y="912" class="s" font-size="13.5">target: 70% average CPU</text>
+  <text x="460" y="936" class="s" font-size="13.5">needs metrics-server</text>
+</g>
+<g>
+  <rect x="818" y="820" width="350" height="140" rx="14" fill="#2a1414" stroke="#ff6b6b" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="838" y="840" width="44" height="44" rx="10" fill="url(#icoRed)"/>
+  <path d="M845 868 H853 L857 856 L863 878 L868 862 H875" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="896" y="858" class="t" font-size="17">Monitoring</text>
+  <text x="896" y="880" class="s" font-size="13.5">kube-prometheus-stack</text>
+  <text x="838" y="912" class="s" font-size="13.5">Prometheus · 2 alert rules</text>
+  <text x="838" y="936" class="s" font-size="13.5">Grafana dashboard</text>
+</g>
+<g>
+  <rect x="1196" y="820" width="344" height="140" rx="14" fill="#141c38" stroke="#748ffc" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="1216" y="840" width="44" height="44" rx="10" fill="url(#icoBlue)"/>
+  <path d="M1226 852 H1250 V874 H1226 Z M1226 860 H1250 M1226 867 H1250" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <text x="1274" y="858" class="t" font-size="17">Local dev</text>
+  <text x="1274" y="880" class="s" font-size="13.5">docker-compose · .env</text>
+  <text x="1216" y="912" class="s" font-size="13.5">same 3 services: frontend,</text>
+  <text x="1216" y="936" class="s" font-size="13.5">backend, MySQL</text>
+</g>
+</svg>
