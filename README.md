@@ -8,6 +8,12 @@ Owner: MG / Mohammed Gamal - https://github.com/sabo1166
 
 ## Architecture
 
+<p align="center">
+  <a href="docs/architecture.svg"><img src="docs/architecture.svg" alt="Animated architecture: GitHub Actions CI/CD with an approval gate, AWS (S3 remote state, IAM, ECR) and the Kubernetes layer (Ingress, frontend, backend with HPA, MySQL, monitoring)" width="100%"></a>
+</p>
+
+> Green = active and deployed (S3 remote state, ECR, gated Terraform apply). Orange dashed = defined in this repo but not deployed yet (Kubernetes workloads).
+
 ```
 User -> Frontend (Nginx :80 -> container :8080, serves React, proxies /api)
           -> Backend API (Express :8080)
